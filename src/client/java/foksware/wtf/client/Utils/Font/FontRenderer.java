@@ -1,9 +1,9 @@
 package foksware.wtf.client.Utils.Font;
 
+import net.minecraft.client.Minecraft;
+import net.minecraft.client.font.TextRenderer;
 import net.minecraft.client.gui.DrawContext;
-import net.minecraft.client.render.VertexConsumerProvider;
 import net.minecraft.client.util.math.MatrixStack;
-import org.joml.Matrix4f;
 
 import java.awt.*;
 import java.util.HashMap;
@@ -16,6 +16,7 @@ public class FontRenderer {
     private final float fontSize;
     private final boolean antiAlias;
     private final HashMap<String, Float> charWidths = new HashMap<>();
+    private final Minecraft mc = Minecraft.getInstance();
     
     public FontRenderer(float fontSize, boolean antiAlias) {
         this.fontSize = fontSize;
@@ -110,7 +111,7 @@ public class FontRenderer {
         return result.toString();
     }
     
-    private net.minecraft.client.font.TextRenderer getMinecraftFont() {
-        return net.minecraft.client.MinecraftClient.getInstance().textRenderer;
+    private TextRenderer getMinecraftFont() {
+        return mc.textRenderer;
     }
 }

@@ -20,7 +20,7 @@ import static foksware.wtf.client.Utils.Client.IMinecraft.mc;
 public class FontTest extends Module {
     
     private final BooleanSetting customFont = new BooleanSetting("Custom Font", true);
-    private final SliderSetting fontSize = new SliderSetting("Font Size", 12.0f, 8.0f, 32.0f, 1.0f);
+    private final SliderSetting fontSize = new SliderSetting("Font Size", 12.0, 8.0, 32.0);
     private final BooleanSetting showInfo = new BooleanSetting("Show Info", true);
     
     public FontTest() {

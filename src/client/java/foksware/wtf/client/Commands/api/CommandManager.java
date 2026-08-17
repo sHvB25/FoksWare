@@ -3,7 +3,6 @@ package foksware.wtf.client.Commands.api;
 import foksware.wtf.client.Commands.impl.BindCommand;
 import foksware.wtf.client.Commands.impl.HelpCommand;
 import foksware.wtf.client.Commands.impl.ToggleCommand;
-import foksware.wtf.client.Commands.impl.UnbindCommand;
 
 import java.util.ArrayList;
 import java.util.HashMap;
@@ -17,7 +16,6 @@ public class CommandManager {
     public static void init() {
         registerCommand(new HelpCommand());
         registerCommand(new BindCommand());
-        registerCommand(new UnbindCommand());
         registerCommand(new ToggleCommand());
         
         System.out.println("Команды загружены! Всего: " + commands.size());
