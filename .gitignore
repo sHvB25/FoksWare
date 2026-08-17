@@ -1,40 +1,38 @@
-# gradle
-
-.gradle/
+```
+# Compiled and build artifacts
+*.class
+*.o
+*.obj
+*.out
 build/
-out/
-classes/
+target/
 
-# eclipse
+# Dependencies
+lib/
+libs/
+dependencies/
 
-*.launch
+# Logs and temp files
+*.log
+*.tmp
+*.swp
 
-# idea
+# Environment
+.env
+.env.local
+*.env.*
 
-.idea/
-*.iml
-*.ipr
-*.iws
-
-# vscode
-
-.settings/
+# Editors
 .vscode/
-bin/
-.classpath
-.project
+.idea/
+*.swp
+*.swo
 
-# macos
+# Coverage
+coverage/
+htmlcov/
+.coverage
 
-*.DS_Store
-
-# fabric
-
-run/
-
-# java
-
-hs_err_*.log
-replay_*.log
-*.hprof
-*.jfr
+# Gradle (if applicable)
+.gradle/
+```

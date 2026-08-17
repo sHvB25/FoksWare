@@ -1,12 +1,17 @@
 package foksware.wtf.client.Module.api;
 
 import foksware.wtf.client.FoksWareClient;
+import foksware.wtf.client.Module.api.impl.Setting;
+
+import java.util.ArrayList;
+import java.util.List;
 
 public class Module {
     private String name;
     private String desc;
     private ModuleColoumn coloumn;
     private boolean toggled;
+    protected final List<Setting<?>> settings = new ArrayList<>();
 
     public void onEnable() {}
     public void onDisable() {}
@@ -25,6 +30,10 @@ public class Module {
         } else {
             System.out.println("Хуйня переделывай");
         }
+    }
+
+    protected void addSetting(Setting<?> setting) {
+        settings.add(setting);
     }
 
     public void toggle() {
@@ -48,6 +57,7 @@ public class Module {
         public ModuleColoumn getColoumn() { return coloumn; }
         public boolean isToggled() { return toggled; }
         public void setToggled(boolean toggled) { this.toggled = toggled; }
+        public List<Setting<?>> getSettings() { return settings; }
 
 
 
