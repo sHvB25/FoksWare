@@ -1,6 +1,10 @@
 package foksware.wtf.client.Module.api;
 
+import foksware.wtf.client.Commands.api.CommandManager;
 import foksware.wtf.client.Module.impl.Movement.Sprint;
+import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
+import net.fabricmc.fabric.api.client.message.v1.ClientChatEvents;
+import net.minecraft.client.Minecraft;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -8,9 +12,22 @@ import java.util.List;
 
 public class ModuleRepo {
     List<Module> modules = new ArrayList<>();
+    private final Minecraft mc = Minecraft.getInstance();
 
     public void init() {
         modules.add(new Sprint());
+        
+        // Инициализация команд
+        CommandManager.init();
+        
+        // Регистрация обработчика сообщений чата для команд
+        ClientChatEvents.MODIFY_CHAT.register((message) -> {
+            if (message.startsWith(".")) {
+                CommandManager.executeCommand(message.substring(1)); // Убираем точку
+                return ""; // Отменяем отправку сообщения в чат
+            }
+            return message;
+        });
     }
 
     public Module getModuleByName(String name) {

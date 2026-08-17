@@ -1,40 +1,62 @@
-# gradle
+```
+# Compiled files
+*.class
+*.o
+*.obj
+*.exe
+*.dll
+*.so
+*.a
+*.out
 
-.gradle/
+# Build directories
 build/
-out/
-classes/
+dist/
 
-# eclipse
+# Dependencies
+.gradle/
+target/
 
-*.launch
-
-# idea
-
-.idea/
-*.iml
-*.ipr
-*.iws
-
-# vscode
-
-.settings/
+# IDE files
 .vscode/
-bin/
-.classpath
-.project
+.idea/
+*.swp
+*.swo
+*.tmp
 
-# macos
+# Logs
+*.log
 
-*.DS_Store
+# Coverage
+coverage/
+htmlcov/
+.coverage
 
-# fabric
+# Package manager
+node_modules/
 
-run/
+# Python specific
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.Python
+env/
+venv/
+.venv/
+pip-log.txt
+pip-delete-this-directory.txt
+*.so
+.Python
+.pytest_cache/
+.mypy_cache/
 
-# java
+# System files
+.DS_Store
+Thumbs.db
 
-hs_err_*.log
-replay_*.log
-*.hprof
-*.jfr
+# Environment variables
+.env
+.env.local
+*.env.*
+```
